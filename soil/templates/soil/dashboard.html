@@ -1,0 +1,231 @@
+{% extends 'soil/base.html' %}
+
+{% block title %}Dashboard - Soil Health AI{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="display-4 fw-bold text-dark">
+            <i class="bi bi-speedometer2 text-success"></i> Dashboard
+        </h1>
+        <p class="lead text-muted">AI-Powered Soil Health Analysis & Fertilizer Optimization</p>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-value">{{ stats.total_soil_tests }}</div>
+            <div class="stat-label">
+                <i class="bi bi-clipboard-data"></i> Soil Tests
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="border-left-color: #3b82f6;">
+            <div class="stat-value" style="color: #3b82f6;">{{ stats.total_crops }}</div>
+            <div class="stat-label">
+                <i class="bi bi-flower3"></i> Registered Crops
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="border-left-color: #8b5cf6;">
+            <div class="stat-value" style="color: #8b5cf6;">{{ stats.total_recommendations }}</div>
+            <div class="stat-label">
+                <i class="bi bi-robot"></i> AI Recommendations
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card" style="border-left-color: #ef4444;">
+            <div class="stat-value" style="color: #ef4444;">{{ stats.total_alerts }}</div>
+            <div class="stat-label">
+                <i class="bi bi-exclamation-triangle"></i> Active Alerts
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts and Recent Data -->
+<div class="row">
+    <!-- Soil Health Distribution Chart -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-pie-chart"></i> Soil Health Distribution
+            </div>
+            <div class="card-body">
+                <canvas id="healthChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Alerts -->
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-exclamation-triangle"></i> Recent Alerts
+                <a href="{% url 'soil:alert_list' %}" class="btn btn-sm btn-outline-success float-end">View All</a>
+            </div>
+            <div class="card-body">
+                {% if recent_alerts %}
+                    <div class="list-group list-group-flush">
+                        {% for alert in recent_alerts %}
+                            <div class="list-group-item alert-severity-{{ alert.severity }}">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1">
+                                            <span class="badge bg-{{ alert.severity }}">{{ alert.get_severity_display }}</span>
+                                            {{ alert.nutrient }}
+                                        </h6>
+                                        <p class="mb-1 small">{{ alert.message|truncatewords:15 }}</p>
+                                        <small class="text-muted">
+                                            <i class="bi bi-geo-alt"></i> {{ alert.soil_test.location }}
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-check-circle display-4"></i>
+                        <p>No active alerts</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Soil Tests -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-clipboard-data"></i> Recent Soil Tests
+                <a href="{% url 'soil:soil_test_list' %}" class="btn btn-sm btn-outline-success float-end">View All</a>
+            </div>
+            <div class="card-body">
+                {% if recent_tests %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Location</th>
+                                    <th>Date</th>
+                                    <th>N</th>
+                                    <th>P</th>
+                                    <th>K</th>
+                                    <th>pH</th>
+                                    <th>Health Score</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in recent_tests %}
+                                    <tr>
+                                        <td><strong>{{ item.test.location }}</strong></td>
+                                        <td>{{ item.test.date }}</td>
+                                        <td>{{ item.test.nitrogen|floatformat:1 }}</td>
+                                        <td>{{ item.test.phosphorus|floatformat:1 }}</td>
+                                        <td>{{ item.test.potassium|floatformat:1 }}</td>
+                                        <td>{{ item.test.ph|floatformat:1 }}</td>
+                                        <td>
+                                            <span class="badge health-{{ item.classification|lower }}">
+                                                {{ item.score|floatformat:1 }} - {{ item.classification }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <a href="{% url 'soil:soil_test_detail' item.test.pk %}" class="btn btn-sm btn-primary">
+                                                <i class="bi bi-eye"></i> View
+                                            </a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="bi bi-inbox display-4"></i>
+                        <p>No soil tests yet</p>
+                        <a href="{% url 'soil:soil_test_create' %}" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Add First Soil Test
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body text-center py-4">
+                <h5 class="card-title mb-3">Quick Actions</h5>
+                <a href="{% url 'soil:soil_test_create' %}" class="btn btn-primary btn-lg mx-2">
+                    <i class="bi bi-plus-circle"></i> New Soil Test
+                </a>
+                <a href="{% url 'soil:crop_create' %}" class="btn btn-primary btn-lg mx-2">
+                    <i class="bi bi-flower3"></i> Add Crop
+                </a>
+                <a href="{% url 'soil:recommendation_request' %}" class="btn btn-primary btn-lg mx-2">
+                    <i class="bi bi-robot"></i> Get Recommendation
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Soil Health Distribution Chart
+    const ctx = document.getElementById('healthChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Excellent', 'Good', 'Average', 'Poor'],
+            datasets: [{
+                data: [
+                    {{ health_data.excellent }},
+                    {{ health_data.good }},
+                    {{ health_data.average }},
+                    {{ health_data.poor }}
+                ],
+                backgroundColor: [
+                    '#10b981',
+                    '#3b82f6',
+                    '#f59e0b',
+                    '#ef4444'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                }
+            }
+        }
+    });
+    
+    // Auto-hide messages after 5 seconds
+    setTimeout(function() {
+        let alerts = document.querySelectorAll('.messages .alert');
+        alerts.forEach(function(alert) {
+            let bsAlert = new bootstrap.Alert(alert);
+            bsAlert.close();
+        });
+    }, 5000);
+</script>
+{% endblock %}

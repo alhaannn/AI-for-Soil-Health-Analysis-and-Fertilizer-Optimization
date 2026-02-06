@@ -1,0 +1,82 @@
+{% extends 'soil/base.html' %}
+
+{% block title %}Soil Tests - Soil Health AI{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1 class="display-5 fw-bold">
+            <i class="bi bi-clipboard-data text-success"></i> Soil Tests
+        </h1>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{% url 'soil:soil_test_create' %}" class="btn btn-primary btn-lg">
+            <i class="bi bi-plus-circle"></i> New Soil Test
+        </a>
+    </div>
+</div>
+
+{% if tests %}
+    <div class="row">
+        {% for item in tests %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <strong>{{ item.test.location }}</strong>
+                        <span class="badge health-{{ item.classification|lower }}">
+                            {{ item.score|floatformat:0 }}
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-2">
+                            <i class="bi bi-calendar3"></i> {{ item.test.date }}
+                        </p>
+                        <hr>
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <small class="text-muted">N</small>
+                                <div class="fw-bold">{{ item.test.nitrogen|floatformat:1 }}</div>
+                            </div>
+                            <div class="col-4">
+                                <small class="text-muted">P</small>
+                                <div class="fw-bold">{{ item.test.phosphorus|floatformat:1 }}</div>
+                            </div>
+                            <div class="col-4">
+                                <small class="text-muted">K</small>
+                                <div class="fw-bold">{{ item.test.potassium|floatformat:1 }}</div>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row text-center">
+                            <div class="col-6">
+                                <small class="text-muted">pH</small>
+                                <div class="fw-bold">{{ item.test.ph|floatformat:1 }}</div>
+                            </div>
+                            <div class="col-6">
+                                <small class="text-muted">Organic Matter</small>
+                                <div class="fw-bold">{{ item.test.organic_matter|floatformat:1 }}%</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <a href="{% url 'soil:soil_test_detail' item.test.pk %}" class="btn btn-sm btn-primary w-100">
+                            <i class="bi bi-eye"></i> View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card">
+        <div class="card-body text-center py-5">
+            <i class="bi bi-inbox display-1 text-muted"></i>
+            <h3 class="mt-3">No Soil Tests Yet</h3>
+            <p class="text-muted">Add your first soil test to get started with AI-powered recommendations</p>
+            <a href="{% url 'soil:soil_test_create' %}" class="btn btn-primary btn-lg mt-3">
+                <i class="bi bi-plus-circle"></i> Add First Soil Test
+            </a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'soil/base.html' %}
+
+{% block title %}{{ action }} Soil Test - Soil Health AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="bi bi-clipboard-data"></i> {{ action }} Soil Test</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">{{ form.location.label }}</label>
+                            {{ form.location }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">{{ form.date.label }}</label>
+                            {{ form.date }}
+                        </div>
+                    </div>
+                    
+                    <h5 class="mt-4 mb-3">Nutrient Levels</h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">{{ form.nitrogen.label }}</label>
+                            {{ form.nitrogen }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">{{ form.phosphorus.label }}</label>
+                            {{ form.phosphorus }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">{{ form.potassium.label }}</label>
+                            {{ form.potassium }}
+                        </div>
+                    </div>
+                    
+                    <h5 class="mt-4 mb-3">Soil Properties</h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">{{ form.ph.label }}</label>
+                            {{ form.ph }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">{{ form.organic_matter.label }}</label>
+                            {{ form.organic_matter }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">{{ form.moisture.label }}</label>
+                            {{ form.moisture }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.notes.label }}</label>
+                        {{ form.notes }}
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> {{ action }} Soil Test
+                        </button>
+                        <a href="{% url 'soil:soil_test_list' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

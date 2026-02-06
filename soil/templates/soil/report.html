@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Fertilizer Recommendation Report</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #10b981;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #10b981;
+            margin: 0;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            background: #10b981;
+            color: white;
+            padding: 10px;
+            margin: 20px 0 10px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        table th, table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        table th {
+            background: #f3f4f6;
+        }
+        
+        .score-box {
+            background: #10b981;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .score-box h2 {
+            margin: 0;
+            font-size: 48px;
+        }
+        
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #10b981;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e5e7eb;
+            text-align: center;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="no-print" style="text-align: right; margin-bottom: 20px;">
+        <button onclick="window.print()" style="padding: 10px 20px; background: #10b981; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Print Report
+        </button>
+    </div>
+    
+    <div class="header">
+        <h1>🌱 SOIL HEALTH ANALYSIS & FERTILIZER RECOMMENDATION REPORT</h1>
+        <p>AI-Powered Agricultural Intelligence Platform</p>
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">Test Information</h2>
+        <table>
+            <tr>
+                <th>Location</th>
+                <td>{{ soil_test.location }}</td>
+            </tr>
+            <tr>
+                <th>Test Date</th>
+                <td>{{ soil_test.date }}</td>
+            </tr>
+            <tr>
+                <th>Crop</th>
+                <td>{{ recommendation.crop.name }}</td>
+            </tr>
+            <tr>
+                <th>Report Generated</th>
+                <td>{{ recommendation.created_at|date:"F d, Y" }}</td>
+            </tr>
+        </table>
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">Soil Health Score</h2>
+        <div class="score-box">
+            <h2>{{ score|floatformat:1 }}/100</h2>
+            <p style="margin: 5px 0 0 0; font-size: 20px;">{{ classification }}</p>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">Nutrient Analysis</h2>
+        <table>
+            <tr>
+                <th>Nutrient</th>
+                <th>Current Level</th>
+                <th>Required Level</th>
+                <th>Gap</th>
+            </tr>
+            <tr>
+                <td>Nitrogen (N)</td>
+                <td>{{ soil_test.nitrogen|floatformat:1 }} kg/ha</td>
+                <td>{{ recommendation.crop.nitrogen_req|floatformat:1 }} kg/ha</td>
+                <td>{{ recommendation.nitrogen_gap|floatformat:1 }} kg/ha</td>
+            </tr>
+            <tr>
+                <td>Phosphorus (P)</td>
+                <td>{{ soil_test.phosphorus|floatformat:1 }} kg/ha</td>
+                <td>{{ recommendation.crop.phosphorus_req|floatformat:1 }} kg/ha</td>
+                <td>{{ recommendation.phosphorus_gap|floatformat:1 }} kg/ha</td>
+            </tr>
+            <tr>
+                <td>Potassium (K)</td>
+                <td>{{ soil_test.potassium|floatformat:1 }} kg/ha</td>
+                <td>{{ recommendation.crop.potassium_req|floatformat:1 }} kg/ha</td>
+                <td>{{ recommendation.potassium_gap|floatformat:1 }} kg/ha</td>
+            </tr>
+        </table>
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">AI Fertilizer Recommendations</h2>
+        <pre>{{ recommendation.recommendations }}</pre>
+    </div>
+    
+    <div class="section">
+        <h2 class="section-title">Cost & Efficiency</h2>
+        <table>
+            <tr>
+                <th>Nutrient Efficiency Score</th>
+                <td>{{ recommendation.efficiency_score|floatformat:1 }}/100</td>
+            </tr>
+            <tr>
+                <th>Estimated Cost</th>
+                <td>₹{{ recommendation.cost_estimate }}</td>
+            </tr>
+        </table>
+    </div>
+    
+    {% if alerts %}
+        <div class="section">
+            <h2 class="section-title">Active Alerts</h2>
+            {% for alert in alerts %}
+                <div style="padding: 10px; margin: 10px 0; border-left: 4px solid #ef4444; background: #fee2e2;">
+                    <strong>{{ alert.get_severity_display }} - {{ alert.nutrient }}</strong>
+                    <p style="margin: 5px 0 0 0;">{{ alert.message }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+    <div class="footer">
+        <p><strong>Soil Health Analysis & Fertilizer Optimization System</strong></p>
+        <p>AI-Powered Agricultural Intelligence Platform</p>
+        <p>Report Generated: {{ recommendation.created_at|date:"F d, Y - h:i A" }}</p>
+    </div>
+</body>
+</html>

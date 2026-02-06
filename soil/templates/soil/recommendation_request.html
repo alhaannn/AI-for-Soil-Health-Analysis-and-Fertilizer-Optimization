@@ -1,0 +1,45 @@
+{% extends 'soil/base.html' %}
+
+{% block title %}Get Recommendation - Soil Health AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="bi bi-robot"></i> Request AI Fertilizer Recommendation</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted mb-4">
+                    Select a soil test and crop to generate an AI-powered fertilizer recommendation.
+                </p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label class="form-label"><strong>Select Soil Test</strong></label>
+                        {{ form.soil_test }}
+                        <small class="form-text text-muted">Choose the soil test results you want recommendations for</small>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label"><strong>Select Crop</strong></label>
+                        {{ form.crop }}
+                        <small class="form-text text-muted">Choose the crop you plan to grow</small>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-robot"></i> Generate AI Recommendation
+                        </button>
+                        <a href="{% url 'soil:recommendation_list' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to Recommendations
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

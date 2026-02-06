@@ -1,0 +1,71 @@
+{% extends 'soil/base.html' %}
+
+{% block title %}{{ action }} Crop - Soil Health AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4><i class="bi bi-flower3"></i> {{ action }} Crop</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.name.label }}</label>
+                        {{ form.name }}
+                    </div>
+                    
+                    <h5 class="mt-4 mb-3">Nutrient Requirements</h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">{{ form.nitrogen_req.label }}</label>
+                            {{ form.nitrogen_req }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">{{ form.phosphorus_req.label }}</label>
+                            {{ form.phosphorus_req }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">{{ form.potassium_req.label }}</label>
+                            {{ form.potassium_req }}
+                        </div>
+                    </div>
+                    
+                    <h5 class="mt-4 mb-3">pH & Growing Info</h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">{{ form.ph_min.label }}</label>
+                            {{ form.ph_min }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">{{ form.ph_max.label }}</label>
+                            {{ form.ph_max }}
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">{{ form.growing_season.label }}</label>
+                            {{ form.growing_season }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.description.label }}</label>
+                        {{ form.description }}
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> {{ action }} Crop
+                        </button>
+                        <a href="{% url 'soil:crop_list' %}" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

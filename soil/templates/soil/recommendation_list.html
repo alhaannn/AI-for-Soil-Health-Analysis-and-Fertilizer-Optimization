@@ -1,0 +1,76 @@
+{% extends 'soil/base.html' %}
+
+{% block title %}Recommendations - Soil Health AI{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1 class="display-5 fw-bold">
+            <i class="bi bi-robot text-success"></i> AI Recommendations
+        </h1>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{% url 'soil:recommendation_request' %}" class="btn btn-primary btn-lg">
+            <i class="bi bi-plus-circle"></i> New Recommendation
+        </a>
+    </div>
+</div>
+
+{% if recommendations %}
+<div class="row">
+        {% for rec in recommendations %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <strong>{{ rec.crop.name }}</strong>
+                        <span class="badge bg-success">{{ rec.efficiency_score|floatformat:0 }}/100</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-2">
+                            <i class="bi bi-geo-alt"></i> {{ rec.soil_test.location }}
+                        </p>
+                        <p class="mb-2">
+                            <i class="bi bi-calendar3"></i> {{ rec.created_at|date:"M d, Y" }}
+                        </p>
+                        <hr>
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <small class="text-muted">N Gap</small>
+                                <div class="fw-bold">{{ rec.nitrogen_gap|floatformat:0 }}</div>
+                            </div>
+                            <div class="col-  4">
+                                <small class="text-muted">P Gap</small>
+                                <div class="fw-bold">{{ rec.phosphorus_gap|floatformat:0 }}</div>
+                            </div>
+                            <div class="col-4">
+                                <small class="text-muted">K Gap</small>
+                                <div class="fw-bold">{{ rec.potassium_gap|floatformat:0 }}</div>
+                            </div>
+                        </div>
+                        <hr>
+                        <p class="mb-0">
+                            <strong>Cost Estimate:</strong> ₹{{ rec.cost_estimate }}
+                        </p>
+                    </div>
+                    <div class="card-footer bg-white">
+                        <a href="{% url 'soil:recommendation_detail' rec.pk %}" class="btn btn-sm btn-primary w-100">
+                            <i class="bi bi-eye"></i> View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card">
+        <div class="card-body text-center py-5">
+            <i class="bi bi-robot display-1 text-muted"></i>
+            <h3 class="mt-3">No Recommendations Yet</h3>
+            <p class="text-muted">Generate your first AI-powered fertilizer recommendation</p>
+            <a href="{% url 'soil:recommendation_request' %}" class="btn btn-primary btn-lg mt-3">
+                <i class="bi bi-robot"></i> Generate First Recommendation
+            </a>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

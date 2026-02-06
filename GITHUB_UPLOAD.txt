@@ -1,0 +1,35 @@
+# GitHub Upload Script
+# Instructions for pushing your project to GitHub
+
+# Step 1: Initialize Git repository (if not already initialized)
+git init
+
+# Step 2: Add all files to staging
+git add .
+
+# Step 3: Create initial commit
+git commit -m "Initial commit: AI Soil Health Analysis System - Full Implementation
+
+- Implemented all 8 features (soil tests, crops, AI recommendations, alerts)
+- Created modern Bootstrap 5 UI with responsive design
+- Added Chart.js visualizations for dashboard
+- Implemented AI-based fertilizer recommendation engine
+- Added comprehensive documentation (README, INSTALLATION, QUICKSTART)
+- Configured environment variables for security
+- Added .gitignore for sensitive files
+- Sample data and management commands included"
+
+# Step 4: Add remote repository
+git remote add origin https://github.com/alhaannn/AI-for-Soil-Health-Analysis-and-Fertilizer-Optimization.git
+
+# Step 5: Rename branch to main (if needed)
+git branch -M main
+
+# Step 6: Push to GitHub
+git push -u origin main
+
+# If you encounter "remote origin already exists" error, use:
+# git remote set-url origin https://github.com/alhaannn/AI-for-Soil-Health-Analysis-and-Fertilizer-Optimization.git
+
+# Then push again:
+# git push -u origin main
